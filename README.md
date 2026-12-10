@@ -17,6 +17,7 @@
 <p align="center">
   <a href="https://github.com/AbdelmonemAwad/os-theme-xgs/releases/latest"><img alt="the newest release" src="https://img.shields.io/github/v/release/AbdelmonemAwad/os-theme-xgs?sort=semver&amp;style=flat-square&amp;label=release&amp;color=8250df"></a>
   <a href="https://github.com/AbdelmonemAwad/os-theme-xgs/actions/workflows/checks.yml"><img alt="checks on main" src="https://img.shields.io/github/actions/workflow/status/AbdelmonemAwad/os-theme-xgs/checks.yml?branch=main&amp;style=flat-square&amp;label=checks"></a>
+  <a href="https://www.bestpractices.dev/projects/17985"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17985/badge"></a>
   <a href="LICENSE"><img alt="licence: BSD-2-Clause" src="https://img.shields.io/badge/licence-BSD--2--Clause-blue.svg?style=flat-square"></a>
   <a href="#installing"><img alt="OPNsense 26.7" src="https://img.shields.io/badge/OPNsense-26.7-d94f00.svg?style=flat-square"></a>
   <a href="#three-themes"><img alt="three themes: light, dark, and one that follows the system" src="https://img.shields.io/badge/themes-light%20%C2%B7%20dark%20%C2%B7%20auto-555555.svg?style=flat-square"></a>
