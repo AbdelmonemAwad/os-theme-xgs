@@ -132,7 +132,10 @@ no form or table moves. Everything else is OPNsense's own theme, unchanged.
 
 ## Installing
 
-On the appliance, from a copy of this repository:
+There is no signed release of the themes yet. Their one release, v1.0 (2026-10-20), carries no files
+and no signature, and XGS: Updates does not list them, so nothing installs or updates them from a
+release. Until a signed release is published, they install only from a copy of this repository,
+which nothing signs. On the appliance:
 
 ```sh
 fetch -o /tmp/theme.tar.gz https://github.com/AbdelmonemAwad/os-theme-xgs/archive/refs/heads/main.tar.gz
