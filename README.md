@@ -63,8 +63,10 @@ coprocessor's Overview page in each mode, the dark one in Arabic and right to le
 | ![Overview, light](docs/images/concept-overview-light.png) | ![Overview, dark, Arabic](docs/images/concept-overview-dark-arabic.png) |
 
 The front-panel strip and the capacity bars in the drawings are parts of the coprocessor's pages
-that the [os-xgs-npu](https://github.com/AbdelmonemAwad/os-xgs-npu) plugin is adding. The theme itself
-colours what OPNsense draws.
+that the [os-xgs-npu](https://github.com/AbdelmonemAwad/os-xgs-npu) plugin draws: XGS: Overview's
+front panel and its bars of the board's limits
+([the pages](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/guide/the-pages.md#xgs-overview)).
+The theme itself colours what OPNsense draws.
 
 ## On real pages
 
