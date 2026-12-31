@@ -22,6 +22,12 @@ $xgs-carbon-deep:   #1B1F24;
 $xgs-carbon-line:   #2A3138;
 $xgs-carbon-text:   #C9CED6;
 $xgs-carbon-muted:  #98A2AF;
+// Inks on carbon, which is dark in both modes, so these are the same in both.
+$xgs-carbon-copper:  #E8834A;
+$xgs-carbon-signal:  #39C2C6;
+$xgs-carbon-up:      #3CCB86;
+$xgs-carbon-caution: #E9B04C;
+$xgs-carbon-down:    #F07070;
 
 // Copper for what the owner acts on, signal teal for the data path, and the three judgements.
 $xgs-copper:        #B04E14;
@@ -56,6 +62,9 @@ $brand-success:            $xgs-up;
 $brand-info:               $xgs-signal;
 $brand-warning:            #9A6510;
 $brand-danger:             $xgs-down;
+// White on a badge's grey at 4.5:1 or better (measured: 5.0; on Bootstrap's own grey it was 4.48).
+$badge-color:              $xgs-on-copper;
+$badge-bg:                 #66707C;
 $body-bg:                  $xgs-surface;
 $link-color:               $xgs-copper-text;
 $link-hover-color:         darken($xgs-copper-text, 12%);
