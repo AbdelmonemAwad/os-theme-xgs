@@ -18,6 +18,12 @@ $xgs-carbon-deep:   #0D1013;
 $xgs-carbon-line:   #222830;
 $xgs-carbon-text:   #C9CED6;
 $xgs-carbon-muted:  #98A2AF;
+// Inks on carbon, which is dark in both modes, so these are the same in both.
+$xgs-carbon-copper:  #E8834A;
+$xgs-carbon-signal:  #39C2C6;
+$xgs-carbon-up:      #3CCB86;
+$xgs-carbon-caution: #E9B04C;
+$xgs-carbon-down:    #F07070;
 
 // Copper text is lighter than copper behind white text: #E8834A reads on the dark ground, and
 // white reads on #BF5319 at 4.7:1 (#C4561C, tried first, was 4.47).
@@ -53,6 +59,14 @@ $brand-success:            #1E7A50;
 $brand-info:               #1A6E73;
 $brand-warning:            #9A6510;
 $brand-danger:             #B83A35;
+// and white it is: OPNsense's dark theme puts #101218 on these four buttons, which read at 3.1 to 3.8.
+$btn-success-color:        $xgs-on-copper;
+$btn-info-color:           $xgs-on-copper;
+$btn-warning-color:        $xgs-on-copper;
+$btn-danger-color:         $xgs-on-copper;
+// White on a badge's grey at 4.5:1 or better (measured: 5.0; on Bootstrap's own grey it was 4.48).
+$badge-color:              $xgs-on-copper;
+$badge-bg:                 #66707C;
 $body-bg:                  $xgs-surface;
 $text-color:               $xgs-text;
 $link-color:               $xgs-copper-text;

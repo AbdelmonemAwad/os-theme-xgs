@@ -22,6 +22,7 @@
   --xgs-down: #{$xgs-down};
   --xgs-line: #{$xgs-line};
   --xgs-muted: #{$xgs-muted};
+  --xgs-stripe: #{$table-bg-accent};
 }
 
 // ------------------------------------------------------------------------------------- the page
@@ -138,6 +139,15 @@ hr {
   }
 }
 
+// The system's state is a circle on the bar: carbon's inks in both modes, as the bar is.
+.page-head .navbar {
+  .text-muted   { color: $xgs-carbon-muted; }
+  .text-success { color: $xgs-carbon-up; }
+  .text-info    { color: $xgs-carbon-signal; }
+  .text-warning { color: $xgs-carbon-caution; }
+  .text-danger  { color: $xgs-carbon-down; }
+}
+
 button.toggle-sidebar {
   color: $xgs-carbon-text;
 
@@ -198,7 +208,7 @@ button.toggle-sidebar {
   color: #FFFFFF;
 
   > span.fa, .fa {
-    color: $xgs-copper-text;
+    color: $xgs-carbon-copper;
   }
 
   &.active {
@@ -315,6 +325,27 @@ button.toggle-sidebar {
   background-color: $table-bg-hover;
 }
 
+// The numbers of a table's pages. OPNsense's sheet for its tables is loaded after this one, so these
+// rules name the paginator as well, which makes them the stronger: in the dark theme a page's number
+// read at 3.8 to 1, the one shown at 3.8, and the one pointed at at 1.4.
+.tabulator .tabulator-footer .tabulator-paginator .tabulator-page {
+  background-color: $xgs-surface;
+  color: $xgs-copper-text;
+
+  &:not([disabled]):hover {
+    background-color: $xgs-raised;
+    border-color: $xgs-input-border;
+    color: $xgs-copper-text;
+  }
+
+  &.active,
+  &.active:not([disabled]):hover {
+    background-color: $xgs-copper;
+    border-color: $xgs-copper;
+    color: $xgs-on-copper;
+  }
+}
+
 // Figures line up in a column.
 .table td,
 .bootgrid-table td {
@@ -363,6 +394,15 @@ button.toggle-sidebar {
   }
 }
 
+// A button that a page of OPNsense's leaves without a class keeps the browser's own ground, light grey
+// in both modes, under the theme's text: a bin in the dark theme was light on light (1.07 to 1).
+button:not([class]),
+button[class=""] {
+  background-color: $xgs-raised;
+  border-color: $xgs-input-border;
+  color: $xgs-text;
+}
+
 .btn:focus-visible,
 .form-control:focus {
   outline: 0;
@@ -382,6 +422,12 @@ button.toggle-sidebar {
   background: $xgs-raised;
   border-color: $xgs-input-border;
   color: $xgs-muted;
+}
+
+// A choice with nothing chosen says so, in OPNsense's own grey at 1.6 to 1 on white; its sheet is loaded
+// after this one, so the list is named as what it is, which makes this the stronger.
+.tokenize > ul.tokens-container > .placeholder {
+  color: $input-color-placeholder;
 }
 
 // --------------------------------------------------------------------------- alerts and bars
@@ -410,11 +456,26 @@ button.toggle-sidebar {
   font-weight: 600;
 }
 
+.label-default { background: $xgs-line-soft;    color: $xgs-muted; }
 .label-primary { background: $xgs-copper-soft;  color: $xgs-copper-ink; }
 .label-info    { background: $xgs-signal-soft;  color: $xgs-signal-ink; }
 .label-success { background: $xgs-up-soft;      color: $xgs-up-ink; }
 .label-warning { background: $xgs-caution-soft; color: $xgs-caution-ink; }
 .label-danger  { background: $xgs-down-soft;    color: $xgs-down-ink; }
+
+// Words in a state's colour, in each theme's own inks: Bootstrap's are made for a white ground, and on
+// the dark theme's surfaces they read at 3.0 to 4.0 to 1.
+.text-muted   { color: $xgs-muted; }
+.text-primary { color: $xgs-copper-ink; }
+.text-success { color: $xgs-up-ink; }
+.text-info    { color: $xgs-signal-ink; }
+.text-warning { color: $xgs-caution-ink; }
+.text-danger  { color: $xgs-down-ink; }
+
+// The live log of the firewall has a grey of its own for these, made for white.
+.page-content-main .muted {
+  color: $xgs-muted;
+}
 
 .progress {
   background: $xgs-line-soft;
@@ -470,6 +531,16 @@ pre {
   border-top-color: $xgs-line;
 }
 
+// A dialog's kind is the line above its head, and its title has the text's colour: in the dark theme
+// white on OPNsense's blue and amber heads read at 1.67 and 1.95 to 1.
+@each $kind, $line in (default: $xgs-neutral, info: $xgs-signal, primary: $xgs-copper,
+                       success: $xgs-up, warning: $xgs-caution, danger: $xgs-down) {
+  .bootstrap-dialog.modal.type-#{$kind} {
+    .modal-header { background: $xgs-raised; border-top: 4px solid $line; }
+    .bootstrap-dialog-title { color: $xgs-text; font-weight: 600; }
+  }
+}
+
 .dropdown-menu {
   border-radius: 8px;
   border-color: $xgs-line;
@@ -502,10 +573,12 @@ pre {
   &.warn { box-shadow: inset 0 -3px 0 $xgs-caution, $xgs-shadow; }
   &.bad  { box-shadow: inset 0 -3px 0 $xgs-down, $xgs-shadow; }
 
+  // The pages dim these two themselves, in a sheet of their own that comes after this one: a card's
+  // name read at 2.6 to 1 in the light theme and 3.3 in the dark one, its icon at 2.2 and 2.9.
   .k {
     color: $xgs-muted;
     font-weight: 600;
-    opacity: 1;
+    opacity: 1 !important;
   }
 
   .v {
@@ -513,8 +586,14 @@ pre {
   }
 
   .fa {
-    opacity: .55;
+    opacity: .7 !important;
   }
+}
+
+// The line at the foot of each of these pages that names the plugin, its author and its licence.
+.plugin-credit {
+  color: $xgs-muted;
+  opacity: 1 !important;
 }
 
 // ----------------------------------------------------------------------------- the scrollbars
