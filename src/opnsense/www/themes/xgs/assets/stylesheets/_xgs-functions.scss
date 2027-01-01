@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) 2026 Abdelmonem Awad <eg2@live.com>
+//
+// The colour functions Sass 2 took away, for the style sheets of OPNsense and Bootstrap 3 beside this
+// file, which stay as they come: each is written with sass:color and gives what the function of the
+// same name gave. config/colors.scss of both themes, the first line of every style sheet, brings them.
+//
+// A function missing here is no error: Sass takes its name for one of CSS and writes the call itself
+// into the style sheet, where a browser passes over the line. So a build is read with git diff.
+@use "sass:color";
+@use "sass:math";
+
+@function red($color) { @return color.channel($color, "red", $space: rgb); }
+@function green($color) { @return color.channel($color, "green", $space: rgb); }
+@function blue($color) { @return color.channel($color, "blue", $space: rgb); }
+
+// Lightness ends at black and at white, as it did; color.adjust goes on past both.
+@function lighten($color, $amount) {
+  $now: color.channel($color, "lightness", $space: hsl);
+  @return color.change($color, $lightness: math.clamp(0%, $now + $amount, 100%), $space: hsl);
+}
+@function darken($color, $amount) { @return lighten($color, -$amount); }
+
+// $degrees has no unit, as Bootstrap gives it.
+@function adjust-hue($color, $degrees) { @return color.adjust($color, $hue: $degrees * 1deg, $space: hsl); }
+
+@function transparentize($color, $amount) { @return color.adjust($color, $alpha: -$amount); }
+@function fade-in($color, $amount) { @return color.adjust($color, $alpha: $amount); }
