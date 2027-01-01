@@ -27,4 +27,11 @@ done
 for f in main dashboard opnsense-bootgrid bootstrap-dialog bootstrap-select dns-overview; do
     $SASS --load-path="$T/xgs/assets/stylesheets" "$T/xgs-dark/assets/stylesheets/$f.scss" "$T/xgs-dark/build/css/$f.css"
 done
+# A function the compiler does not know is no error: its call goes into the CSS as it stands, and a browser
+# passes over the line. Sass' own colour functions never belong there (assets/stylesheets/_xgs-functions.scss).
+if grep -lE '[:, (](red|green|blue|hue|saturation|lightness|adjust[-_]hue|lighten|darken|desaturate|opacify|transparentize|fade[-_](in|out))\(' \
+    "$T"/xgs/build/css/*.css "$T"/xgs-dark/build/css/*.css; then
+    echo "these style sheets hold a colour function that was not worked out" >&2
+    exit 1
+fi
 echo "built: $(ls $T/xgs/build/css | wc -l | tr -d ' ') light, $(ls $T/xgs-dark/build/css | wc -l | tr -d ' ') dark"

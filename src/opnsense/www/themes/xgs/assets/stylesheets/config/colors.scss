@@ -3,6 +3,8 @@
 //
 // XGS Silicon, light: OPNsense's colour map with this theme's values. The keys are OPNsense's;
 // the bar along the top and the menu are carbon in both modes, so their colours are dark here too.
+@import "../xgs-functions";
+
 $colors: (
   brand-primary: #B04E14,
   content-background: #F3F4F1,
