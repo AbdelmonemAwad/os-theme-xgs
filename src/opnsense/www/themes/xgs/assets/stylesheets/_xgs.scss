@@ -394,6 +394,12 @@ button.toggle-sidebar {
   }
 }
 
+// A value in a field of several, as an address of mail, breaks where its field is narrower than it, as on a
+// phone. It had run out of the field.
+.tokenize > .tokens-container > .token {
+  overflow-wrap: anywhere;
+}
+
 // A button that a page of OPNsense's leaves without a class keeps the browser's own ground, light grey
 // in both modes, under the theme's text: a bin in the dark theme was light on light (1.07 to 1).
 button:not([class]),
