@@ -192,7 +192,19 @@ Done, 2026-10-18:
   three themes while one was in use, and put OPNsense's theme back first. The unit's own theme was
   then restored.
 
-Not yet: an image built with the theme and booted, and the GUI's pages beyond those four.
+Done, 2026-10-21: **an XGS 136 installed from an image** of
+[xgs-image-builder](https://github.com/AbdelmonemAwad/xgs-image-builder). Its first boot installed the
+theme and made `xgs-auto` the GUI's theme, with nothing to do by hand.
+
+Done, 2026-12-31: **40 pages** of OPNsense and of os-xgs-npu read on an XGS 136 with OPNsense 26.7.11p3,
+in the light look and in the dark one. Every word and icon was measured against its ground, and those too faint
+to read have inks of their own since
+([#26](https://github.com/AbdelmonemAwad/os-theme-xgs/pull/26), with the figures). The pages of os-xgs-npu and of
+its plugins are shown in this theme, in English and in Arabic, in
+[their guide](https://github.com/AbdelmonemAwad/os-xgs-npu/blob/main/docs/guide/the-pages.md).
+
+Not yet: the other pages of OPNsense, one by one. One that looks wrong is worth
+[an issue](https://github.com/AbdelmonemAwad/os-theme-xgs/issues).
 
 ## Licence
 
